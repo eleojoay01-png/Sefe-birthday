@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee6ff">
+<title>For Sefe 💜</title>
+<style>
+  :root{
+    --ink:#493b63; --muted:#75658e; --lav:#eee6ff; --lav2:#d9c8ff;
+    --deep:#9b7bd3; --white:#fffaff; --pink:#f7e5f4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 15% 15%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 85% 28%, #fff 0 2px, transparent 3px),
+      linear-gradient(135deg,#f8f3ff,#e8dcff 55%,#f9eafa);
+    background-size:80px 80px,110px 110px,auto;
+    overflow-x:hidden;
+  }
+  .wrap{width:min(900px,92%);margin:auto;padding:28px 0 60px}
+  header{text-align:center;padding:12px 0 20px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:#8873aa}
+  h1,h2{font-family:Georgia,serif;font-weight:normal}
+  h1{font-size:clamp(2.4rem,8vw,4.8rem);margin:.35em 0 .15em}
+  h2{font-size:clamp(1.8rem,5vw,2.7rem);margin:.25em 0}
+  p{line-height:1.7}
+  .sub{color:var(--muted);max-width:590px;margin:10px auto}
+  .nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 24px}
+  button{
+    border:1px solid #d5c3f5;background:#fffaff;color:#604d7e;
+    padding:11px 16px;border-radius:999px;font:inherit;cursor:pointer;
+    box-shadow:0 5px 15px #8062a51a;transition:.2s;
+  }
+  button:hover{transform:translateY(-2px);background:#f5efff}
+  button.active,.primary{background:#9674cb;color:white;border-color:#9674cb}
+  .page{display:none;animation:fade .35s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{
+    background:#fffaffd9;border:1px solid #fff;border-radius:28px;
+    padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #6b4c9b18;
+    text-align:center;backdrop-filter:blur(8px)
+  }
+  .sparkle{font-size:2rem;letter-spacing:.3em}
+  .big-heart{font-size:3.2rem;margin:12px}
+  .envelope{
+    width:180px;height:120px;margin:26px auto 18px;position:relative;
+    background:#c9b2ef;border-radius:12px;cursor:pointer;
+    box-shadow:0 10px 25px #604d7e25;display:grid;place-items:center;font-size:2.4rem;
+  }
+  .envelope:before{content:"";position:absolute;inset:0;background:#ddcff7;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:12px 12px 0 0}
+  .envelope span{position:relative;z-index:1;margin-top:22px}
+  .letter{display:none;text-align:left;background:#fff;padding:24px;border-radius:18px;margin-top:18px;line-height:1.8;white-space:pre-line}
+  .letter.show{display:block;animation:fade .4s}
+  .memory-grid,.reason-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+  .memory{
+    min-height:180px;border:2px dashed #cdb9ee;border-radius:20px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:15px;background:#f9f5ff;color:#786794
+  }
+  .memory .icon{font-size:2rem}
+  .memory strong{margin:8px 0 3px;color:#5b477a}
+  .reason{
+    border:1px solid #e5dafa;background:#fbf8ff;border-radius:18px;
+    padding:20px;min-height:115px;text-align:left;cursor:pointer;
+  }
+  .reason small{display:block;color:#9a83bf;margin-bottom:8px}
+  .reason .answer{display:none;line-height:1.6}
+  .reason.open .answer{display:block}
+  .reason.open .hint{display:none}
+  .final-note{font-family:Georgia,serif;font-size:1.35rem;line-height:1.7}
+  .footer{text-align:center;color:#8d7aa8;font-size:.82rem;margin-top:25px}
+  .confetti{position:fixed;top:-20px;font-size:20px;pointer-events:none;animation:fall 3.5s linear forwards;z-index:10}
+  @keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:.2}}
+  @media(max-width:500px){.nav button{padding:9px 12px;font-size:.88rem}.card{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">a little corner of the internet, made with love</div>
+    <h1>For Sefe <span aria-label="purple heart">💜</span></h1>
+    <p class="sub">A tiny birthday surprise filled with love, memories, and all the things I hope make you smile.</p>
+  </header>
+
+  <nav class="nav" aria-label="Birthday pages">
+    <button class="active" data-page="welcome">Start here ✨</button>
+    <button data-page="letter">Open your letter 💌</button>
+    <button data-page="memories">Our memories 📸</button>
+    <button data-page="reasons">Little reminders 🌷</button>
+    <button data-page="final">One last thing 🎂</button>
+  </nav>
+
+  <main>
+    <section class="page active" id="welcome">
+      <div class="card">
+        <div class="sparkle">✧ ˚ · . ✧</div>
+        <div class="big-heart">💜</div>
+        <p class="eyebrow">HAPPY BIRTHDAY, SEFE</p>
+        <h2>Today is all about you.</h2>
+        <p>I made you a little something. Take your time, tap around, and enjoy every surprise. You deserve to feel celebrated.</p>
+        <button class="primary" data-go="letter">I’m ready! Open my surprise</button>
+      </div>
+    </section>
+
+    <section class="page" id="letter">
+      <div class="card">
+        <div class="sparkle">୨୧</div>
+        <h2>A letter just for you</h2>
+        <p>There's something waiting inside this little envelope…</p>
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday letter"><span>💌</span></div>
+        <button class="primary" id="openLetter">Open your letter</button>
+        <div class="letter" id="letterText">Dear Sefe,
+
+Happy birthdayyyyy! 💜
+
+I hope today reminds you how loved, appreciated, and special you are. I'm so grateful for all the laughs, the random conversations, the memories, and the little moments that make our friendship ours.
+
+Thank you for being you. I hope this new year brings you so much happiness, peace, growth, and beautiful surprises. May you always have reasons to smile and people around you who remind you how wonderful you are.
+
+You deserve the sweetest things life has to offer. Have the most beautiful birthday!
+
+With lots of love,
+Your friend 💜</div>
+      </div>
+    </section>
+
+    <section class="page" id="memories">
+      <div class="card">
+        <div class="sparkle">✿ ✧ ✿</div>
+        <h2>Little moments, big memories</h2>
+        <p>These spaces are ready for your favourite photos together. Replace each placeholder with a picture before sending the link.</p>
+        <div class="memory-grid">
+          <div class="memory"><div class="icon">📷</div><strong>Favourite photo</strong><span>Add a picture of you two</span></div>
+          <div class="memory"><div class="icon">😂</div><strong>Our funniest moment</strong><span>Add a silly photo or screenshot</span></div>
+          <div class="memory"><div class="icon">🌸</div><strong>A memory I love</strong><span>Add another special moment</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="reasons">
+      <div class="card">
+        <div class="sparkle">♡ ♡ ♡</div>
+        <h2>Little reminders for you</h2>
+        <p>Tap each card to reveal a reminder. You can edit these to make them sound more like you.</p>
+        <div class="reason-grid">
+          <div class="reason"><small>01 · tap to reveal</small><strong class="hint">A thing I appreciate…</strong><div class="answer">Your presence makes ordinary moments feel special. 💜</div></div>
+          <div class="reason"><small>02 · tap to reveal</small><strong class="hint">Never forget…</strong><div class="answer">You are worthy of good things, genuine love, and endless happiness. 🌷</div></div>
+          <div class="reason"><small>03 · tap to reveal</small><strong class="hint">My birthday wish for you…</strong><div class="answer">I hope this year is gentle with you and full of beautiful opportunities. ✨</div></div>
+          <div class="reason"><small>04 · tap to reveal</small><strong class="hint">One more thing…</strong><div class="answer">I'm really glad I get to call you my friend. 🥹</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="final">
+      <div class="card">
+        <div class="big-heart">🎂💜</div>
+        <p class="eyebrow">THE LAST SURPRISE</p>
+        <h2>Make a birthday wish, Sefe!</h2>
+        <p class="final-note">May your days be soft, your dreams grow bigger, and your heart always find reasons to be happy.</p>
+        <button class="primary" id="celebrate">Tap for birthday magic ✨</button>
+        <p id="wishMessage" aria-live="polite"></p>
+        <p>Happy birthday, Sefe. You are so loved. 💜</p>
+      </div>
+    </section>
+  </main>
+  <div class="footer">made with 💜, just for Sefe · a little birthday keepsake</div>
+</div>
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  const navButtons = [...document.querySelectorAll('.nav button')];
+  function showPage(id){
+    pages.forEach(p => p.classList.toggle('active', p.id === id));
+    navButtons.forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  navButtons.forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.go)));
+  const letter = document.getElementById('letterText');
+  function openLetter(){letter.classList.add('show');document.getElementById('openLetter').textContent='Your letter is open 💜';}
+  document.getElementById('openLetter').addEventListener('click',openLetter);
+  document.getElementById('envelope').addEventListener('click',openLetter);
+  document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+  document.querySelectorAll('.reason').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('open')));
+  document.getElementById('celebrate').addEventListener('click',()=>{
+    document.getElementById('wishMessage').textContent='✨ Birthday magic activated! Have the loveliest day! ✨';
+    const bits=['💜','✨','🌷','♡','🎉','⭐'];
+    for(let i=0;i<38;i++){
+      const el=document.createElement('span');el.className='confetti';el.textContent=bits[Math.floor(Math.random()*bits.length)];
+      el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.8+'s';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),4500);
+    }
+  });
+</script>
+</body>
+</html>
